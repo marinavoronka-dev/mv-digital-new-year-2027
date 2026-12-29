@@ -136,13 +136,13 @@ const quotes=['Ме-е-ега удачи!','Я всё проверила: чуд
 const scene=document.getElementById('scene'),goat=document.getElementById('goat'),speech=document.getElementById('speech'),dialog=document.getElementById('result'),status=document.getElementById('status'),form=document.getElementById('personal-form'),share=document.getElementById('share'),canvas=document.getElementById('fireworks');
 const labels={luck:'Удача',joy:'Радость',warm:'Тепло',surprise:'Сюрприз',money:'Достаток',love:'Любовь',dream:'Мечты',health:'Здоровье',rest:'Отдых'}; const goatLines={luck:'Ме-е-га удачи!',joy:'Ха-ха, вот это радость!',warm:'Чаю? Обнимашек?',surprise:'Упс! Вот и сюрприз!',money:'Капусты побольше!',love:'Ме-е-люблю!',dream:'Скачу к мечте!',health:'Зарядка с мандаринками!',rest:'Тише, я отдыхаю!'};
 const launchParams=new URLSearchParams(location.search);const params=new URLSearchParams(location.search);const hashParams=new URLSearchParams(location.hash.slice(1));for(const key of ['gift','wish','to','from'])if(hashParams.has(key))params.set(key,hashParams.get(key));
-const VK_GROUP_ID=null; // Заполняется только после подтверждения ID сообщества MV DIGITAL.
-const vkAppId=/^\d+$/.test(launchParams.get('vk_app_id')||'')?Number(launchParams.get('vk_app_id')):null;const vkSDK=window.vkBridge;const vkContext=!!(vkAppId&&vkSDK&&(vkSDK.isEmbedded?.()||vkSDK.isWebView?.()||launchParams.has('vk_platform')));let vkReady=false;
+const VK_GROUP_ID=242341903; // MV DIGITAL
+const VK_APP_ID=55005916;const vkAppId=Number(launchParams.get('vk_app_id'))===VK_APP_ID?VK_APP_ID:null;const vkSDK=window.vkBridge;const vkContext=!!(vkAppId&&vkSDK&&(vkSDK.isEmbedded?.()||vkSDK.isWebView?.()||launchParams.has('vk_platform')));let vkReady=false;
 const vkInit=vkContext?vkSDK.send('VKWebAppInit').then(()=>{vkReady=true;return true}).catch(()=>false):Promise.resolve(false);
 function vkSupports(name){return vkReady&&typeof vkSDK?.send==='function'&&(!vkSDK.supports||vkSDK.supports(name))}
 function publicAsset(name){return new URL(name,document.baseURI).href}
 async function vkDownload(name,filename){if(!vkSupports('VKWebAppDownloadFile'))return false;try{const r=await vkSDK.send('VKWebAppDownloadFile',{url:publicAsset(name),filename});return r?.result===true}catch{return false}}
-async function checkVkMembership(){await vkInit;if(!vkContext||!vkReady||!VK_GROUP_ID)return null;try{const group=await vkSDK.send('VKWebAppGetGroupInfo',{group_id:VK_GROUP_ID});if(group?.id!==VK_GROUP_ID||String(group.screen_name).toLowerCase()!=='mv_digital')return null;return Number(group.is_member)===1}catch{return null}}
+async function checkVkMembership(){await vkInit;if(!vkContext||!vkReady||!VK_GROUP_ID)return null;try{const group=await vkSDK.send('VKWebAppGetGroupInfo',{group_id:VK_GROUP_ID});if(Number(group?.id)!==VK_GROUP_ID||![0,1].includes(Number(group.is_member)))return null;return Number(group.is_member)===1}catch{return null}}
 const clean=x=>(x||'').trim().slice(0,40);
 const incoming={to:clean(params.get('to')),from:clean(params.get('from')),gift:params.get('gift'),wish:params.has('wish')?Number(params.get('wish')):-1};
 let quote=0,last={},active=null,activeKey=null,activeIndex=-1,opening=false,frame=0,stickerBlob=null;
