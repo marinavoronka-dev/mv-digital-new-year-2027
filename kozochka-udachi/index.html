@@ -168,7 +168,7 @@ function openGift(key){
  const selected=document.querySelector('.gift[data-gift="'+key+'"]');selected?.classList.add('opening');hop();
  document.getElementById('wish-title').textContent=active[0];document.getElementById('wish-text').textContent=active[1];document.getElementById('wish-kicker').textContent='Твой подарок · '+labels[key];
  const cap=document.getElementById('personal-caption');cap.textContent=[incoming.to?'Кому: '+incoming.to:'',incoming.from?'От кого: '+incoming.from:''].filter(Boolean).join(' · ');cap.hidden=!cap.textContent;
- form.hidden=true;form.querySelector('[value=letter]').checked=true;setShareKind();share.textContent='Отправить другу';document.getElementById('share-letter-link').hidden=true;document.getElementById('recipient').value='';document.getElementById('sender').value='';status.textContent='';
+ form.hidden=true;form.querySelector('[value=letter]').checked=true;setShareKind();share.textContent='Отправить другу';document.getElementById('share-letter-link').hidden=true;document.getElementById('recipient').value='';document.getElementById('sender').value='';status.textContent='';if(params.get('card')==='1'&&incoming.gift===key){form.hidden=false;document.getElementById('recipient').value=incoming.to;document.getElementById('sender').value=incoming.from;setShareKind()}
  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:340;
  setTimeout(()=>{selected?.classList.remove('opening');opening=false;if(!dialog.open){dialog.showModal();fireworks()}},delay);
 }
